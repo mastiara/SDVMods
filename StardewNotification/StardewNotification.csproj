@@ -3,14 +3,15 @@
   <PropertyGroup>
     <AssemblyName>StardewNotification</AssemblyName>
     <RootNamespace>StardewNotification</RootNamespace>
-    <Version>1.8.19</Version>
-    <Authors>monopandora, maintained by Sakorona</Authors>
+    <Version>1.8.20-Mastiara</Version>
+    <Authors>monopandora, maintained by Sakorona edited by Mastiara</Authors>
     <Description>Daily Notification mod for Stardew Valley</Description>
     <MinimumApiVersion>4.0</MinimumApiVersion>
     <MinimumApi_Behavior>Update</MinimumApi_Behavior>
     <UniqueID>mondopandora.stardewnotification</UniqueID>
-    <UpdateKeys>Nexus:4713</UpdateKeys>
+    <!-- <UpdateKeys>Nexus:4713</UpdateKeys> -->
     <TargetFramework>net6.0</TargetFramework>
+    <GamePath>D:\Stardew Valley</GamePath>
   </PropertyGroup>
 
   <ItemGroup>

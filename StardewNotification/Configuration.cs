@@ -1,9 +1,13 @@
-﻿namespace StardewNotification
+using StardewModdingAPI;
+using StardewModdingAPI.Utilities;
+
+namespace StardewNotification
 {
     public class SNConfiguration
     {
         // General Notifications
         public float NotificationDuration { get; set; } = 6150;
+        public KeybindList RepeatNotificationKey { get; set; } = new(SButton.N);
         public bool NotifyBirthdays { get; set; } = true;
         public bool NotifyBirthdayReminder { get; set; } = true;
         public int RunNotificationsTime { get ; set; } = 0600; // 6:00 am
@@ -29,6 +33,9 @@
         // Harvest Notifications
         public bool NotifyFarmCave { get; set; } = true;
         public bool NotifyGreenhouseCrops { get; set; } = true;
+        public bool NotifyFarmCrops { get; set; } = true;
+        public bool NotifyIslandWest { get; set; } = true;
+        public bool NotifyGrandpaShedGreenhouse { get; set; } = true;
 
         // Production Notifications
         public bool NotifyShed { get; set; } = true;
@@ -36,5 +43,13 @@
         public bool NotifyGreenhouse { get; set; } = true;
         public bool NotifyCellar { get; set; } = true;
         public bool NotifyBarn { get; set; } = true;
+        public bool NotifyBackwoods { get; set; } = true;
+        public bool NotifyMountain { get; set; } = true;
+        public bool NotifyForest { get; set; } = true;
+        public bool NotifyCustom_ForestWest { get; set; } = true;
+        public bool NotifyDesert { get; set; } = true;
+        public bool NotifyTunnel { get; set; } = true;
+        public bool NotifyCustom_GrandpasShed { get; set; } = true;
+        public bool NotifyCustom_GrandpasShedGreenhouse { get; set; } = true;
     }
 }

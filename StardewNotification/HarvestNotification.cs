@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using StardewValley;
 using StardewModdingAPI;
@@ -26,12 +26,15 @@ namespace StardewNotification
         public void CheckHarvestsOnFarm()
         {
             CheckFarmCaveHarvests(Game1.getLocationFromName("FarmCave"));
-            CheckGreenhouseCrops(Game1.getLocationFromName("Greenhouse"));
+            SingleLocationHarvestCheck(Game1.getLocationFromName("Farm"), StardewNotification.Config.NotifyFarmCrops, "FarmCrops");
+            SingleLocationHarvestCheck(Game1.getLocationFromName("Greenhouse"), StardewNotification.Config.NotifyGreenhouseCrops, "greenhouse_crops");
+            SingleLocationHarvestCheck(Game1.getLocationFromName("IslandWest"), StardewNotification.Config.NotifyIslandWest, "IslandWest");
+            SingleLocationHarvestCheck(Game1.getLocationFromName("Custom_GrandpasShedGreenhouse"), StardewNotification.Config.NotifyGrandpaShedGreenhouse, "GrandpaShedGreenhouse");
         }
 
         public void CheckFarmCaveHarvests(GameLocation farmcave)
         {
-            if (!StardewNotification.Config.NotifyFarmCave) return;
+            if (!StardewNotification.Config.NotifyFarmCave || farmcave is null) return;
 
             if (Game1.player.caveChoice.Value == MUSHROOM_CAVE)
             {
@@ -46,10 +49,10 @@ namespace StardewNotification
 
             else if (Game1.player.caveChoice.Value == FRUIT_CAVE && farmcave.Objects.Any())
             {
-                var objList = farmcave.Objects.Values.Where(c => c.Category == 100 || c.Category == 80 || c.Category == -79).ToArray();
+                var objList = farmcave.Objects.Values.Where(c => c.Category == StardewValley.Object.FruitsCategory).ToArray();
                 int iCount = objList.Count();
 
-                if (iCount > 1)
+                if (iCount > 0)
                 {
                     HUDMessage h = new(Trans.Get("CaveFruit"), 2);
                     Game1.addHUDMessage(h);
@@ -63,15 +66,15 @@ namespace StardewNotification
 
             string seasonal = null;
             var dayOfMonth = Game1.dayOfMonth;
-            switch (Game1.currentSeason)
+            switch (Game1.season)
             {
-                case "spring":
+                case Season.Spring:
                     if (dayOfMonth > 14 && dayOfMonth < 19) seasonal = Trans.Get("Salmonberry");
                     break;
-                case "summer":
+                case Season.Summer:
                     if (dayOfMonth > 11 && dayOfMonth < 15) seasonal = Trans.Get("Seashells");
                     break;
-                case "fall":
+                case Season.Fall:
                     if (dayOfMonth > 7 && dayOfMonth < 12) seasonal = Trans.Get("Blackberry");
                     break;
                 default:
@@ -83,18 +86,14 @@ namespace StardewNotification
             }
         }
 
-        public void CheckGreenhouseCrops(GameLocation greenhouse)
+        public void SingleLocationHarvestCheck(GameLocation location, bool settingCheck, string messageKey)
         {
-            if (!StardewNotification.Config.NotifyGreenhouseCrops) return;
-            //var counter = new Dictionary<string, Pair<StardewValley.TerrainFeatures.HoeDirt, int>>();
-            foreach (var pair in greenhouse.terrainFeatures.Pairs)
+            if (!settingCheck || location is null) return;
+            foreach (var pair in location.terrainFeatures.Pairs)
             {
-                //Console.Write($"Investigating {pair.Key} and {pair.Value.ToString()}");
-                if (pair.Value is StardewValley.TerrainFeatures.HoeDirt hoeDirt)
+                if (pair.Value is StardewValley.TerrainFeatures.HoeDirt hoeDirt && hoeDirt.readyForHarvest())
                 {
-                    if (!hoeDirt.readyForHarvest()) continue;
-                    Console.Write($"This is ready for harvest: {hoeDirt.crop}");
-                    Util.ShowMessage(Trans.Get("greenhouse_crops"));
+                    Util.ShowMessage(Trans.Get(messageKey));
                     break;
                 }
             }

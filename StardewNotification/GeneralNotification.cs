@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using StardewValley;
 using StardewValley.Locations;
 using StardewModdingAPI;
@@ -43,7 +43,8 @@ namespace StardewNotification
                 return;
 
             //they really only grow in the forest, thankfully.
-            var loc = Game1.locations.Where(n => n is Forest).First();
+            var loc = Game1.getLocationFromName("Forest") as Forest;
+            if (loc is null) return;
             int count = 0;
             foreach (var l in loc.terrainFeatures.Values)
             {
@@ -61,7 +62,7 @@ namespace StardewNotification
         {
             //check for force days.
             string weather = Game1.netWorldState.Value.GetWeatherForLocation("Default").WeatherForTomorrow;
-            var Tomorrow = WorldDate.ForDaysPlayed(++WorldDate.Now().TotalDays);
+            var Tomorrow = WorldDate.ForDaysPlayed(WorldDate.Now().TotalDays + 1);
             //Console.WriteLine($"Tommorow is {Tomorrow.DayOfMonth} {Tomorrow.Season} {Tomorrow.Year}");
             weather = Game1.getWeatherModificationsForDate(Tomorrow, weather);
 
@@ -150,10 +151,11 @@ namespace StardewNotification
         {
             if (StardewNotification.StartInGingerIslandLoaded && !Game1.player.hasOrWillReceiveMail("willyBoatFixed"))
                 return;
-
+                
+            if (!StardewNotification.Config.NotifyTravelingMerchant) return;
 
             Forest f = Game1.getLocationFromName("Forest") as Forest;
-            if (!StardewNotification.Config.NotifyTravelingMerchant) return;
+            if (f is null) return;
 
             
             if (f.ShouldTravelingMerchantVisitToday())
@@ -185,7 +187,7 @@ namespace StardewNotification
             if (StardewNotification.StartInGingerIslandLoaded && !Game1.player.hasOrWillReceiveMail("willyBoatFixed"))
                 return;
 
-            if (Game1.IsGreenRainingHere()) { 
+            if (Game1.IsGreenRainingHere(Game1.getFarm())) { 
                 Util.ShowMessage(Trans.Get("noSignal"));
                 return;
             }
@@ -214,7 +216,7 @@ namespace StardewNotification
             if (StardewNotification.StartInGingerIslandLoaded && !Game1.player.hasOrWillReceiveMail("willyBoatFixed"))
                 return;
 
-            if (!StardewNotification.Config.NotifyFestivals || !Utility.isFestivalDay() || !Utility.IsPassiveFestivalDay()) return;
+            if (!StardewNotification.Config.NotifyFestivals || (!Utility.isFestivalDay() && !Utility.IsPassiveFestivalDay())) return;
             var festivalName = GetFestivalName(Trans);
             Util.ShowMessage(Trans.Get("fMsg", new { fest = festivalName }));
 
@@ -227,28 +229,27 @@ namespace StardewNotification
 
         private static string GetFestivalName(ITranslationHelper Trans)
         {
-            var season = Game1.currentSeason;
             var day = Game1.dayOfMonth;
-            switch (season)
+            switch (Game1.season)
             {
-                case "spring":
+                case Season.Spring:
                     if (day == 13) return Trans.Get("EggFestival");
                     if (day == 15 || day == 16 || day == 17) return Trans.Get("DesertFestival");
                     if (day == 24) return Trans.Get("FlowerDance");
                     break;
-                case "summer":
+                case Season.Summer:
                     if (day == 11) return Trans.Get("Luau");
                     if (day == 20 || day == 21) return Trans.Get("TroutDerby");
                     if (day == 28) return Trans.Get("MoonlightJellies");
                     break;
-                case "fall":
+                case Season.Fall:
                     if (day == 16) return Trans.Get("ValleyFair");
                     if (day == 27) return Trans.Get("SpiritsEve");
                     break;
-                case "winter":
+                case Season.Winter:
                     if (day == 8) return Trans.Get("IceFestival");
                     if (day == 12 || day == 13) return Trans.Get("SquidFest");
-                    if (day == 14 || day == 15 || day == 16) return Trans.Get("NightFestival");
+                    if (day == 14 || day == 15 || day == 16) return Trans.Get("NightMarket");
                     if (day == 25) return Trans.Get("WinterStar");
                     break;
                 default:

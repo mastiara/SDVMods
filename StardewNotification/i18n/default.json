@@ -1,4 +1,4 @@
-﻿{
+{
   // Notification messages
   "travelingMerchant": "Traveling Merchant has arrived",
   "queenSauce": "Queen of Sauce airs today!",
@@ -58,10 +58,15 @@
   "noHayMessage": "No hay in the silos.",
   "FishPond": "Fish Ponds ready for harvest.",
   "festivalReminder": "Today's festival ends in 2 hours, at {{time}}",
+  "FarmCrops": "Farm crops ready for harvest",
+  "IslandWest": "Ginger island farm crops ready for harvest",
+  "GrandpaShedGreenhouse": "Grandpa's shed greenhouse crops ready for harvest",
 
   //GMCM fields
   "gmcmNotDurTitle": "Notification Duration",
   "gmcmNotDurDesc": "The amount of ticks the messages appear. Note that 7000 ticks is 10 minutes. This value is clamped between 0 and 14000 ticks",
+  "gmcmRepeatNotifKeyTitle": "Repeat Notifications Key",
+  "gmcmRepeatNotifKeyDesc": "Press this key to show notifications again.",
   "gmcmNotifTimeTitle": "Notification Time",
   "gmcmNotifTimeDesc": "The time the day start notifications appear. We recommend you leave this at 6am. Clamped between 6am and 2pm.",
   "gmcmNotifOnBirthTitle": "Notify on Birthdays",
@@ -89,10 +94,10 @@
   "gmcmNotifOnToolDesc": "Turn this on to be told if you have a tool waiting to be picked up.",
 
   "gmcmNotifOnGLuckTitle": "Max Luck Notifications",
-  "gmcmNotifOnGLucklDesc": "Turn this on to be told if you have maximum luck that day.",
+  "gmcmNotifOnGLuckDesc": "Turn this on to be told if you have maximum luck that day.",
 
   "gmcmNotifOnBLuckTitle": "Min Luck Notifications",
-  "gmcmNotifOnBLucklDesc": "Turn this on to be told if your have minimum luck that day.",
+  "gmcmNotifOnBLuckDesc": "Turn this on to be told if your have minimum luck that day.",
 
   "gmcmNotifShowHayCountTitle": "Show Daily Hay Count",
   "gmcmNotifShowHayCountDesc": "Turn this on to get notifications for hay counts daily.",
@@ -113,6 +118,12 @@
   "gmcmNotifFarmCaveDesc": "Turn this on to get notifications for farm cave harvest.",
   "gmcmNotifGreenCropTitle": "Notify for Greenhouse Crops",
   "gmcmNotifGreenCropDesc": "Turn this on to get notifications for greenhouse crops harvest.",
+  "gmcmNotifFarmCropTitle": "Notify for Farm Crops",
+  "gmcmNotifFarmCropDesc": "Turn this on to get notifications for farm crops harvest.",
+  "gmcmNotifIslandWestTitle": "Notify for Ginger Island Crops",
+  "gmcmNotifIslandWestDesc": "Turn this on to get notifications for ginger island farm crops harvest.",
+  "gmcmNotifGrandpaShedGreenhouseTitle": "Notify for Grandpa's Shed Greenhouse Crops",
+  "gmcmNotifGrandpaShedGreenhouseDesc": "Turn this on to get notifications for Grandpa's shed greenhouse crops harvest.",
 
   "gmcmNotifFarmProdTitle": "Notify for Farm Production",
   "gmcmNotifFarmProdDesc": "Turn this on to get notifications for production on the farm",
@@ -125,6 +136,22 @@
   "gmcmNotifCellarProdTitle": "Notify for Cellar Production",
   "gmcmNotifCellarProdDesc": "Turn this on to get notifications for machines in the cellar.",
   "gmcmNotifBarnProdTitle": "Notify for Barn Production",
-  "gmcmNotifBarnProdDesc": "Turn this on to get notifications for machines in the barn."
+  "gmcmNotifBarnProdDesc": "Turn this on to get notifications for machines in the barn.",
+  "gmcmNotifBackwoodsProdTitle": "Notify for Backwoods Production",
+  "gmcmNotifBackwoodsProdDesc": "Turn this on to get notifications for machines in the backwoods.",
+  "gmcmNotifMountainProdTitle": "Notify for Mountain Production",
+  "gmcmNotifMountainProdDesc": "Turn this on to get notifications for machines in the mountain.",
+  "gmcmNotifForestProdTitle": "Notify for Forest Production",
+  "gmcmNotifForestProdDesc": "Turn this on to get notifications for machines in the forest.",
+  "gmcmNotifCustom_ForestWestProdTitle": "Notify for Forest West Production",
+  "gmcmNotifCustom_ForestWestProdDesc": "Turn this on to get notifications for machines in the forest west.",
+  "gmcmNotifDesertProdTitle": "Notify for Desert Production",
+  "gmcmNotifDesertProdDesc": "Turn this on to get notifications for machines in the desert.",
+  "gmcmNotifTunnelProdTitle": "Notify for Tunnel Production",
+  "gmcmNotifTunnelProdDesc": "Turn this on to get notifications for machines in the tunnel.",
+  "gmcmNotifCustom_GrandpasShedProdTitle": "Notify for Grandpa's Shed Production",
+  "gmcmNotifCustom_GrandpasShedProdDesc": "Turn this on to get notifications for machines in Grandpa's shed.",
+  "gmcmNotifCustom_GrandpasShedGreenhouseProdTitle": "Notify for Grandpa's Shed Greenhouse Production",
+  "gmcmNotifCustom_GrandpasShedGreenhouseProdDesc": "Turn this on to get notifications for machines in Grandpa's shed greenhouse."
 }
 
